@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>Student Feedback Form</h2>
+
+<form id="myForm">
+  Name: <input type="text" id="name"><br><br>
+
+  Course: 
+  <select id="course">
+    <option value="">Select</option>
+    <option>HTML</option>
+    <option>CSS</option>
+    <option>JavaScript</option>
+  </select><br><br>
+
+  Rating (1-5): <input type="number" id="rating" min="1" max="5"><br><br>
+
+  Comments:<br>
+  <textarea id="comments"></textarea><br><br>
+
+  Upload File: <input type="file" id="file"><br><br>
+
+  <button type="submit">Submit</button>
+</form>
+
+<p id="msg" style="color:green; display:none;">Feedback submitted successfully!</p>
+
+<script>
+document.getElementById("myForm").addEventListener("submit", function(e){
+    e.preventDefault();
+
+    // simple validation
+    if(!name.value || !course.value || !rating.value || !comments.value){
+        alert("Please fill all fields!");
+        return;
+    }
+
+    // log values
+    console.log("Name:", name.value);
+    console.log("Course:", course.value);
+    console.log("Rating:", rating.value);
+    console.log("Comments:", comments.value);
+    console.log("File:", file.files[0] ? file.files[0].name : "No file");
+
+    // show success message
+    document.getElementById("msg").style.display = "block";
+
+    // reset form
+    document.getElementById("myForm").reset();
+});
+</script>
+
+</body>
+</html>
